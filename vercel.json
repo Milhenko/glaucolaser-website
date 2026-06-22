@@ -1,0 +1,8 @@
+{
+  "buildCommand": "echo 'Building...'",
+  "outputDirectory": "./",
+  "framework": "static",
+  "env": {
+    "VERCEL": "true"
+  }
+}
