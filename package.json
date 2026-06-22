@@ -1,0 +1,17 @@
+{
+  "name": "glaucolaser-website",
+  "version": "1.0.0",
+  "description": "Página web profesional de Glaucolaser - Clínica oftalmológica en Guayaquil",
+  "scripts": {
+    "build": "echo 'Static website'",
+    "start": "echo 'Static website'"
+  },
+  "keywords": [
+    "oftalmología",
+    "clínica",
+    "medicina",
+    "glaucolaser"
+  ],
+  "author": "Milenko Surati",
+  "license": "MIT"
+}
