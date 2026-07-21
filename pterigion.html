@@ -291,6 +291,22 @@
       .cta-final h2 { font-size: 28px !important; }
     }
   </style>
+  <!-- Meta Pixel: reemplazar PIXEL_ID_PENDIENTE por el ID real de la cuenta publicitaria nueva (Dr. Erick Jaramillo) en cuanto exista. -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,"script",
+    "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", "PIXEL_ID_PENDIENTE");
+    fbq("track", "PageView");
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=PIXEL_ID_PENDIENTE&ev=PageView&noscript=1"
+  /></noscript>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 
@@ -329,6 +345,9 @@
           </a>
           <a href="#que-es" class="btn-secondary">¿Qué es el pterigión?</a>
         </div>
+        <p style="margin-top:10px;font-size:12px;color:#94a3b8;">
+          Al escribirnos por WhatsApp aceptas nuestra <a href="privacidad.html" style="color:#94a3b8;text-decoration:underline;">Política de Privacidad</a>.
+        </p>
       </div>
 
       <div class="hero-lp__visual">

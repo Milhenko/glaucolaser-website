@@ -148,6 +148,24 @@
     .fab{position:fixed;bottom:28px;right:28px;z-index:200;background:#25D366;color:white;display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:100px;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 32px rgba(37,211,102,.35);transition:transform 200ms,box-shadow 200ms;}
     .fab:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,211,102,.45);}
 
+    /* Typeform */
+    .tf-progress{height:6px;background:#e2e8f0;border-radius:100px;overflow:hidden;margin-bottom:32px;}
+    .tf-progress__bar{height:100%;background:linear-gradient(90deg,#1a5a96,#29b59b);border-radius:100px;transition:width 300ms ease;width:0%;}
+    .tf-count{font-family:'DM Sans',sans-serif;font-size:12px;color:#94a3b8;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase;}
+    .tf-question{font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;color:#1a5a96;margin-bottom:24px;line-height:1.3;}
+    .tf-input{width:100%;border:none;border-bottom:2px solid #cbd5e1;padding:12px 4px;font-size:18px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:20px;background:transparent;color:#0f1a17;}
+    .tf-input:focus{border-color:#1a5a96;}
+    .tf-choices{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+    .tf-choice{text-align:left;padding:14px 18px;border:2px solid #e2e8f0;border-radius:12px;background:white;font-family:'DM Sans',sans-serif;font-size:15px;color:#334155;cursor:pointer;transition:all 150ms;}
+    .tf-choice:hover{border-color:#29b59b;background:#f0f3ff;}
+    .tf-next,.tf-submit{display:inline-flex;align-items:center;gap:8px;background:#1a5a96;color:white;border:none;padding:14px 28px;border-radius:100px;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 200ms;}
+    .tf-next:disabled{opacity:.35;cursor:not-allowed;}
+    .tf-next:not(:disabled):hover,.tf-submit:hover{opacity:.88;}
+    .tf-hint{font-size:12px;color:#94a3b8;margin-top:12px;font-family:'DM Sans',sans-serif;}
+    .tf-step--final{text-align:center;padding:20px 0;}
+    .tf-final-icon{font-size:56px;color:#29b59b;display:block;margin-bottom:16px;}
+    .tf-final-sub{color:#64748b;font-size:14px;line-height:1.6;margin-bottom:24px;max-width:380px;margin-left:auto;margin-right:auto;}
+
     /* ── TABLET (768px – 1024px) ── */
     @media(min-width:769px) and (max-width:1024px){
       .lp-nav{padding:14px 28px;}
@@ -201,6 +219,22 @@
       #nosotros .container>div>div[style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr !important;}
     }
   </style>
+  <!-- Meta Pixel: reemplazar PIXEL_ID_PENDIENTE por el ID real de la cuenta publicitaria nueva (Dr. Erick Jaramillo) en cuanto exista. -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,"script",
+    "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", "PIXEL_ID_PENDIENTE");
+    fbq("track", "PageView");
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=PIXEL_ID_PENDIENTE&ev=PageView&noscript=1"
+  /></noscript>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 
@@ -234,6 +268,9 @@
           </a>
           <a href="#sintomas" class="btn-s">¿Cómo sé si tengo catarata?</a>
         </div>
+        <p style="margin-top:10px;font-size:12px;color:#94a3b8;">
+          Al escribirnos por WhatsApp aceptas nuestra <a href="privacidad.html" style="color:#94a3b8;text-decoration:underline;">Política de Privacidad</a>.
+        </p>
       </div>
       <div class="hero-bento">
         <div class="bento-card">
@@ -430,6 +467,17 @@
     </div>
   </section>
 
+  <!-- FORMULARIO TIPO TYPEFORM -->
+  <section class="section section--light" id="formulario">
+    <div class="container" style="max-width:600px;">
+      <div style="text-align:center;margin-bottom:40px;">
+        <span class="stag stag--blue">Cuéntanos tu caso</span>
+        <h2 class="stitle" style="font-size:32px;color:#1a5a96;">4 preguntas y coordinamos tu evaluación</h2>
+      </div>
+      <div class="cc" id="tf-catarata"></div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section section--white" id="faq">
     <div class="container">
@@ -439,6 +487,10 @@
           <h2 class="stitle" style="font-size:36px;color:#1a5a96;">Despejamos todas tus dudas</h2>
         </div>
         <div>
+          <div class="faq-item">
+            <button class="faq-btn"><span class="faq-q">¿Cómo es el proceso desde que agendo mi cita?</span><span class="material-symbols-outlined faq-icon">add</span></button>
+            <div class="faq-body"><p>Agendas por WhatsApp y coordinamos tu evaluación preoperatoria: consulta con el especialista más la biometría con IOL Master para calcular el lente exacto que necesitas. Ahí eliges el tipo de lente (monofocal, tórico o multifocal) y agendamos la fecha de tu cirugía. El día del procedimiento, la facoemulsificación toma unos 15 minutos y vuelves a casa el mismo día. Al día siguiente tienes tu control postoperatorio, y luego controles periódicos hasta confirmar tu recuperación completa.</p></div>
+          </div>
           <div class="faq-item">
             <button class="faq-btn"><span class="faq-q">¿La cirugía de catarata duele?</span><span class="material-symbols-outlined faq-icon">add</span></button>
             <div class="faq-body"><p>No. Se utiliza anestesia local en gotas, sin agujas ni sedación general. El paciente está completamente despierto pero no siente dolor. Es muy bien tolerada incluso por personas mayores.</p></div>
@@ -499,7 +551,27 @@
     WhatsApp
   </a>
 
+  <script src="assets/js/typeform.js"></script>
   <script>
+    new GlaucoTypeform('#tf-catarata', {
+      phone: '593982419057',
+      servicioInteres: 'CIRUGIA_CATARATA',
+      steps: [
+        { key:'nombre', question:'¿Cuál es tu nombre?', type:'text', placeholder:'Tu nombre' },
+        { key:'para_quien', question:'¿Para quién es la consulta?', type:'choice', options:['Para mí','Para mi papá o mamá','Para otro familiar'] },
+        { key:'sintoma', question:'¿Cuál es el síntoma principal?', type:'choice', options:[
+          'Visión borrosa o nublada',
+          'Deslumbramiento con luces',
+          'Dificultad para leer',
+          'Ya me diagnosticaron catarata'
+        ]},
+        { key:'telefono', question:'¿A qué número de WhatsApp te contactamos?', type:'tel', placeholder:'09XXXXXXXX', minLength:7 }
+      ],
+      buildMessage: function(a){
+        return 'Hola, soy ' + a.nombre + '. La consulta es: ' + a.para_quien + '. Síntoma principal: "' + a.sintoma + '". Mi WhatsApp es ' + a.telefono + '. Quisiera agendar una evaluación para cirugía de catarata.';
+      }
+    });
+
     document.querySelectorAll('.faq-btn').forEach(function(btn){
       btn.addEventListener('click',function(){
         var item=btn.parentElement,body=item.querySelector('.faq-body'),isOpen=item.classList.contains('is-open');
